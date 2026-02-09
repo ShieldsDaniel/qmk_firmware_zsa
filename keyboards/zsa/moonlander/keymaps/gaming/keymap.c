@@ -26,10 +26,24 @@
 #define RGB_NXT RGB_MODE_FORWARD
 #define BOOT QK_BOOTLOADER
 
+#define OSM_CTL OSM(MOD_LCTL)
+#define OSM_SFT OSM(MOD_LSFT)
+#define SCREEN LGUI(LSFT(KC_4))
+#define RECORD LGUI(LSFT(KC_5))
+#define VOL_UP KC_AUDIO_VOL_UP
+#define VOL_DOWN KC_AUDIO_VOL_DOWN
+#define VOL_MUTE KC_AUDIO_MUTE
+#define BRIGHTER KC_BRIGHTNESS_UP
+#define DIMMER KC_BRIGHTNESS_DOWN
+#define RGB_NXT RGB_MODE_FORWARD
+#define BOOT QK_BOOTLOADER
+#define LOWER LT(_LOWER, KC_BSPC)
+#define RAISE LT(_RAISE, KC_SPACE)
+
 enum keyboard_layers {
     _BASE,
     _LOWER,
-    _RAISE,
+    _RAISEs
     _ADJUST,
     _NUM,
     _GAMING,
@@ -50,23 +64,23 @@ enum custom_keycodes {
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BASE] = LAYOUT_moonlander(
         //╭──────────┬──────────┬──────────┬──────────┬──────────┬──────────┬──────────╮╭──────────┬──────────┬──────────┬──────────┬──────────┬──────────┬──────────╮
-        //│          │          │          │          │          │          │          ││          │          │          │          │          │          │          │
-            KC_ESC,    KC_1,      KC_2,      KC_3,      KC_4,      KC_5,      KC_TRNS,    KC_TRNS,   KC_6,      KC_7,      KC_8,      KC_9,      KC_0,      KC_TRNS,
+        //│  ESC     │  1       │  2       │  3       │  4       │  5       │          ││          │  6       │  7       │  8       │  9       │  0       │          │
+            KC_ESC,    KC_1,      KC_2,      KC_3,      KC_4,      KC_5,      KC_NO,      KC_NO,     KC_6,      KC_7,      KC_8,      KC_9,      KC_0,      KC_NO,
         //├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│          │          │          │          │          │          │          ││          │          │          │          │          │          │          │
-            KC_TAB,    KC_Q,      KC_W,      KC_F,      KC_P,      KC_B,      KC_TRNS,    KC_TRNS,   KC_J,      KC_L,      KC_U,      KC_Y,      KC_BSPC,   KC_BSPC,
+        //│  TAB     │  Q       │  W       │  F       │  P       │  B       │          ││          │  J       │  L       │  U       │  Y       │  BSPC    │  BSPC    │
+            KC_TAB,    KC_Q,      KC_W,      KC_F,      KC_P,      KC_B,      KC_NO,      KC_NO,     KC_J,      KC_L,      KC_U,      KC_Y,      KC_BSPC,   KC_BSPC,
         //├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│          │          │          │          │          │          │          ││          │          │          │          │          │          │          │
-            KC_TRNS,   KC_A,      KC_R,      KC_S,      KC_T,      G_GUI,     KC_TRNS,    KC_TRNS,   M_GUI,     KC_N,      KC_E,      KC_I,      KC_O,      KC_TRNS,
+        //│          │  A       │  R       │  S       │  T       │  G       │          ││          │  M       │  N       │  E       │  I       │  O       │          │
+            KC_NO,     KC_A,      KC_R,      KC_S,      KC_T,      G_GUI,     KC_NO,      KC_NO,     M_GUI,     KC_N,      KC_E,      KC_I,      KC_O,      KC_NO,
         //├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┼──────────╯╰──────────┼──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│          │          │          │          │          │          │                      │          │          │          │          │          │          │
-            KC_LSFT,   KC_Z,      KC_X,      KC_C,      KC_D,      V_ALT,                            K_ALT,     KC_H,      KC_COMM,   KC_DOT,    KC_ENT,    KC_TRNS,
+        //│  SHIFT   │  Z       │  X       │  C       │  D       │  V       │                      │  K       │  H       │  ,       │  .       │  ENTER   │          │
+            KC_LSFT,   KC_Z,      KC_X,      KC_C,      KC_D,      V_ALT,                            K_ALT,     KC_H,      KC_COMM,   KC_DOT,    KC_ENT,    KC_NO,
         //├──────────┼──────────┼──────────┼──────────┼──────────┼──────────╯╭─────────╮╭─────────╮╰──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│          │          │          │          │          │           │         ││         │           │          │          │          │          │          │
-            KC_LCTL,  KC_LGUI,   KC_LALT,   KC_TRNS,   MO(_LOWER),            KC_TRNS,    KC_TRNS,              SPC_RAISE, KC_TRNS,   KC_TRNS,   KC_TRNS,   KC_TRNS,
+        //│  CTRL    │  SUPER   │  ALT     │          │  LOWER   │           │         ││  GAMING │           │  RAISE   │          │          │          │          │
+            KC_LCTL,   KC_LGUI,   KC_LALT,   KC_NO,    MO(_LOWER),             KC_NO,   TO(_GAMING),            SPC_RAISE, KC_NO,     KC_NO,     KC_NO,     KC_NO,
         //╰──────────┴──────────┴──────────┴──────────┼──────────┼──────────┬┴─────────╮╭─────────┴┬──────────┼──────────┼──────────┴──────────┴──────────┴──────────╯
-        //                                            │          │          │          ││          │          │          │
-                                                        OSM_CTL,   KC_TRNS,   KC_TRNS,    TO(_RAISE), KC_DEL,    OSM_SFT
+        //                                            │  CTRL    │          │          ││          │  DELETE  │  SHIFT   │
+                                                        OSM_CTL,   KC_NO,     KC_NO,      KC_NO,     KC_DEL,    OSM_SFT
         //                                            ╰──────────┴──────────┴──────────╯╰──────────┴──────────┴──────────╯
     ),
     [_LOWER] = LAYOUT_moonlander(
@@ -254,6 +268,69 @@ combo_t key_combos[COMBO_COUNT] = {
     [TO_RESET] = COMBO(reset_combo, TO(_RESET)),
 };
 
+// COMBOS
+
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case QK_MODS ... QK_MODS_MAX:
+            // Mouse and consumer keys (volume, media) with modifiers work inconsistently across operating systems,
+            // this makes sure that modifiers are always applied to the key that was pressed.
+            if (IS_CONSUMER_KEYCODE(QK_MODS_GET_BASIC_KEYCODE(keycode))) {
+                if (record->event.pressed) {
+                    add_mods(QK_MODS_GET_MODS(keycode));
+                    send_keyboard_report();
+                    wait_ms(2);
+                    register_code(QK_MODS_GET_BASIC_KEYCODE(keycode));
+                    return false;
+                } else {
+                    wait_ms(2);
+                    del_mods(QK_MODS_GET_MODS(keycode));
+                }
+            }
+            break;
+        case JS_EQUALS:
+            if (record->event.pressed) {
+                SEND_STRING("===");
+            }
+            break;
+        case FWRD_ARO:
+            if (record->event.pressed) {
+                SEND_STRING("->");
+            }
+            break;
+        case FAT_ARO:
+            if (record->event.pressed) {
+                SEND_STRING("=>");
+            }
+            break;
+        case SQUIG_ARO:
+            if (record->event.pressed) {
+                SEND_STRING("~>");
+            }
+            break;
+        case BACK_PIPE:
+            if (record->event.pressed) {
+                SEND_STRING("<|");
+            }
+            break;
+        case FWRD_PIPE:
+            if (record->event.pressed) {
+                SEND_STRING("|>");
+            }
+            break;
+
+        case RGB_SLD:
+            if (rawhid_state.rgb_control) {
+                return false;
+            }
+            if (record->event.pressed) {
+                rgblight_mode(1);
+            }
+            return false;
+    }
+    return true;
+}
+
 // RGB
 
 extern rgb_config_t rgb_matrix_config;
@@ -316,65 +393,3 @@ bool rgb_matrix_indicators_user(void) {
 
     return true;
 }
-
-bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    switch (keycode) {
-        case QK_MODS ... QK_MODS_MAX:
-            // Mouse and consumer keys (volume, media) with modifiers work inconsistently across operating systems,
-            // this makes sure that modifiers are always applied to the key that was pressed.
-            if (IS_CONSUMER_KEYCODE(QK_MODS_GET_BASIC_KEYCODE(keycode))) {
-                if (record->event.pressed) {
-                    add_mods(QK_MODS_GET_MODS(keycode));
-                    send_keyboard_report();
-                    wait_ms(2);
-                    register_code(QK_MODS_GET_BASIC_KEYCODE(keycode));
-                    return false;
-                } else {
-                    wait_ms(2);
-                    del_mods(QK_MODS_GET_MODS(keycode));
-                }
-            }
-            break;
-        case JS_EQUALS:
-            if (record->event.pressed) {
-                SEND_STRING(SS_TAP(X_EQUAL)SS_DELAY(100)  SS_TAP(X_EQUAL)SS_DELAY(100)  SS_TAP(X_EQUAL)); // ===
-            }
-            break;
-        case FWRD_ARO:
-            if (record->event.pressed) {
-                SEND_STRING(SS_TAP(X_MINUS)SS_DELAY(100)  SS_LSFT(SS_TAP(X_DOT))); // ->
-            }
-            break;
-        case FAT_ARO:
-            if (record->event.pressed) {
-                SEND_STRING(SS_TAP(X_EQUAL)SS_DELAY(100)  SS_LSFT(SS_TAP(X_DOT))); // =>
-            }
-            break;
-        case SQUIG_ARO:
-            if (record->event.pressed) {
-                SEND_STRING(SS_LSFT(SS_TAP(X_GRAVE))SS_DELAY(100)  SS_LSFT(SS_TAP(X_DOT))); // ~>
-            }
-            break;
-        case BACK_PIPE:
-            if (record->event.pressed) {
-                SEND_STRING(SS_LSFT(SS_TAP(X_COMMA))SS_DELAY(100)  SS_LSFT(SS_TAP(X_BSLS))); // <|
-            }
-            break;
-        case FWRD_PIPE:
-            if (record->event.pressed) {
-                SEND_STRING(SS_LSFT(SS_TAP(X_BSLS))SS_DELAY(100)  SS_LSFT(SS_TAP(X_DOT))); // |>
-            }
-            break;
-
-        case RGB_SLD:
-            if (rawhid_state.rgb_control) {
-                return false;
-            }
-            if (record->event.pressed) {
-                rgblight_mode(1);
-            }
-            return false;
-    }
-    return true;
-}
-
